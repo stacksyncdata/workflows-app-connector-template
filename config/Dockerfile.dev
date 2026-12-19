@@ -18,6 +18,10 @@ RUN pip install git+https://github.com/stacksyncdata/workflows-cdk.git@prod
 COPY requirements.txt ./
 RUN pip3 install -r requirements.txt
 
+# Customer apps run outside Stacksync's infrastructure and never get Stacksync's module token, so the cdk's default
+# (enforce) would answer every call with 401
+ENV WORKFLOWS_MODULES_AUTH_MODE=off
+
 # Copy project
 COPY . .
 

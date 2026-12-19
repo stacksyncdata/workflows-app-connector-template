@@ -121,6 +121,8 @@ API_KEY=your-api-key
 SENTRY_DSN=your-sentry-dsn
 ```
 
+`WORKFLOWS_MODULES_AUTH_MODE=off` is set in the Dockerfiles: the cdk enforces Stacksync's module token by default, and an app deployed outside Stacksync's infrastructure never receives it. Remove the line only if you add your own authentication.
+
 ## 🛡️ Security Best Practices
 
 - **Never commit secrets** - Use environment variables
